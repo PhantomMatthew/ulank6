@@ -1,1 +1,1 @@
-obj-y := ndb.o kgb.o
+obj-$(CONFIG_NDB) += ndb.o kgb.o mailbox.o

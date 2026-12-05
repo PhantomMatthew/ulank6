@@ -701,6 +701,7 @@ endchoice
 source "lib/Kconfig.kgdb"
 source "lib/Kconfig.ubsan"
 source "lib/Kconfig.kcsan"
+source "kernel/debug/ndb/Kconfig"
 
 endmenu
 

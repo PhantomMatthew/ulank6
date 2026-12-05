@@ -1,6 +1,21 @@
-# SPDX-License-Identifier: GPL-2.0
+# SPDX-License-Identifier: GPL-2.0-only
 config NDB
-	tristate "Nano Debugger beacon module for symbolic support"
-	default y
+	bool "Nano Debugger beacon (NDB)"
+	depends on ARM64 && MODULES && PROC_FS
 	help
-		Say Y here if you want to debug Linux kernel at source level.
+	  NDB is the target-side agent of the Nano Debugger from GEDU
+	  (http://nanocode.cn). It fills in the KGB (Kernel Geography
+	  Block), a page of kernel landmarks and structure offsets that a
+	  debugger attached over JTAG/SWD reads to do symbolic debugging of
+	  the kernel, and publishes a pointer to it in SRAM at 0xff090020.
+
+	  The KGB is filled in from start_kernel(), so that it is there
+	  while debugging early boot, and is completed once the filesystems
+	  are up. /proc/ndb (root only) shows a summary of the KGB and takes
+	  a few diagnostic commands; /dev/ndbbox (root only) is a mailbox
+	  shared with the debugger's host side for downloading files from
+	  the target.
+
+	  This hands out kernel internals to root and writes to SRAM at a
+	  Rockchip RK3588 address. Enable it only on a development board
+	  that is being debugged.

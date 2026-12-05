@@ -44,9 +44,13 @@ enum fixed_addresses {
 	 */
 	FIX_FDT_END,
 	FIX_FDT = FIX_FDT_END + DIV_ROUND_UP(MAX_FDT_SIZE, PAGE_SIZE) + 1,
-	FIX_NDB_SYS_PARA,
+#ifdef CONFIG_NDB
+	FIX_NDB_SYS_PARA,	/* NDB: alias of the KGB page */
+#endif
 	FIX_EARLYCON_MEM_BASE,
-	FIX_NDB_IRAM,
+#ifdef CONFIG_NDB
+	FIX_NDB_IRAM,		/* NDB: SRAM slot holding the KGB pointer */
+#endif
 	FIX_TEXT_POKE0,
 
 #ifdef CONFIG_ACPI_APEI_GHES
